@@ -21,6 +21,9 @@ export const HANDOFF_BOOT = `(function(){
     vendor_name: payload.name
   };
   localStorage.setItem("sld-delivery-session", JSON.stringify({ token: token, user: user }));
+  try {
+    if (document.referrer) sessionStorage.setItem("sld-admin-origin", new URL(document.referrer).origin);
+  } catch (e) {}
   var next = new URLSearchParams(location.search).get("next") || "/delivery-system";
   if (next.indexOf("/courier") !== 0 && next.indexOf("/delivery-system") !== 0) next = "/delivery-system";
   location.replace(next);

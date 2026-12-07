@@ -21,8 +21,8 @@ import type { RootState } from "@/store";
 import { logout, setUser } from "@/store/slices/authSlice";
 import { useAppDispatch } from "@/store";
 import api from "@/lib/axios";
+import { adminUrl } from "@/lib/admin-url";
 
-const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:5173";
 const genericNames = new Set(["member", "vendor", "admin", "user"]);
 
 function vendorDisplayName(record: Record<string, unknown> | null | undefined) {
@@ -145,7 +145,7 @@ export function ShellFrame({
             </div>
           </div>
           <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
-            <Button variant="outline" className="w-full justify-start" onClick={() => { window.location.href = adminUrl; }}>
+            <Button variant="outline" className="w-full justify-start" onClick={() => { window.location.href = adminUrl(); }}>
               <MoveLeft className="size-4" />
               Go to Main Dashboard
             </Button>

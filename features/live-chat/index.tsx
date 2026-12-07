@@ -1,6 +1,6 @@
 "use client";
 
-const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:5173";
+import { adminUrl } from "@/lib/admin-url";
 
 export function LiveChatPage() {
   return (
@@ -9,7 +9,10 @@ export function LiveChatPage() {
       <p className="max-w-md text-sm text-muted-foreground">
         Delivery tickets are handled here. Open the main admin to continue an existing live chat conversation.
       </p>
-      <a href={`${adminUrl}/user-conversation`} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
+      <a
+        href={`${adminUrl()}/user-conversation`}
+        className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+      >
         Open live chat
       </a>
     </div>

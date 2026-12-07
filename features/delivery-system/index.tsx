@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { useSelector } from 'react-redux'
 import api from '@/lib/axios'
+import { adminUrl } from '@/lib/admin-url'
 import { formatINR } from '@/lib/currency'
 import { ShellFrame } from '@/components/shell-frame'
 import { Button } from '@/components/ui/button'
@@ -505,7 +506,6 @@ export function DeliveryWorkspaceShell({
     openPath(`/delivery-system?view=create-order&service=${serviceId}`)
   }
 
-  const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL || 'http://localhost:5173'
 
   return (
     <ShellFrame
@@ -518,7 +518,7 @@ export function DeliveryWorkspaceShell({
           <button
             type='button'
             onClick={() => {
-              window.location.href = adminUrl + '/credits'
+              window.location.href = adminUrl() + '/credits'
             }}
             className='hidden items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-left sm:flex'
           >
