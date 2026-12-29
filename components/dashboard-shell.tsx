@@ -1,5 +1,6 @@
 "use client";
 
+import { AgentLoader } from "./ai-agent-loader";
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
@@ -37,11 +38,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (pathname.startsWith("/delivery-system")) return children;
+  if (pathname.startsWith("/delivery-system")) return <>{children}<AgentLoader target="delivery-dashboard" token={token}/></>;
 
   return (
     <DeliveryWorkspaceShell activeSection={deliverySection(pathname) as never}>
       {children}
+      <AgentLoader target="delivery-dashboard" token={token}/>
     </DeliveryWorkspaceShell>
   );
 }
