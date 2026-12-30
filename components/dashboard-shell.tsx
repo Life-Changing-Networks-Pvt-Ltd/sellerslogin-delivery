@@ -2,6 +2,7 @@
 
 import { AgentLoader } from "./ai-agent-loader";
 import { useEffect } from "react";
+import { useModuleActivity } from "@/lib/use-module-activity";
 import { usePathname, useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { DeliveryWorkspaceShell } from "@/features/delivery-system";
@@ -25,6 +26,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const token = useSelector((state: RootState) => state.auth.token);
+  const role = useSelector((state: RootState) => state.auth.user?.role);
+  useModuleActivity(String(role || "").toLowerCase() === "vendor" ? "delivery" : "", token, pathname, String(process.env.NEXT_PUBLIC_API_URL || ""));
 
   useEffect(() => {
     if (!token) router.replace("/login");
